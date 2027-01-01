@@ -161,17 +161,24 @@
             color: var(--gray-light);
             margin-top: 12px;
         }
-        .success-msg {
-            display: none;
-            background: #d1fae5;
-            border: 1px solid #6ee7b7;
-            color: #065f46;
-            border-radius: var(--radius);
-            padding: 16px;
-            text-align: center;
-            font-weight: 600;
-            margin-top: 16px;
+        .contact-actions {
+            display: grid;
+            gap: 10px;
+            margin: 12px 0 20px;
         }
+        .contact-actions a { text-align: center; text-decoration: none; }
+        .contact-action {
+            display: block; padding: 12px; border: 1px solid var(--primary);
+            color: var(--primary-dark); border-radius: var(--radius); font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .contact-action:hover { background: var(--gray-bg); }
+        .request-draft {
+            padding: 14px; margin-top: 16px; border-radius: var(--radius);
+            border: 1px solid #c9d5e1; background: var(--gray-bg);
+        }
+        .request-draft .contact-actions { margin-bottom: 0; }
+        .form-submit:disabled { opacity: .65; cursor: not-allowed; }
 
         /* Map */
         .map-section {
@@ -347,19 +354,19 @@
 <!-- Sol: İletişim Bilgileri -->
 <div class="contact-info-cards">
 <div class="contact-info-card">
-<div class="contact-info-icon">📍</div>
-<div class="contact-info-text">
-<h4>Adresimiz</h4>
-<p>Yenişehir Mah. No:4<br/>(Taş Yapı 2)/12 Merkez</p>
-<span class="sub">Kars / Türkiye</span>
-</div>
-</div>
-<div class="contact-info-card">
 <div class="contact-info-icon">📞</div>
 <div class="contact-info-text">
 <h4>Telefon</h4>
 <a href="tel:05323746945">0532 374 69 45</a>
 <span class="sub">Pzt – Cmt: 08:00 – 18:00</span>
+</div>
+</div>
+<div class="contact-info-card">
+<div class="contact-info-icon">💬</div>
+<div class="contact-info-text">
+<h4>WhatsApp</h4>
+<a href="https://wa.me/905323746945">0532 374 69 45</a>
+<span class="sub">Hızlı mesaj için WhatsApp'tan yazın</span>
 </div>
 </div>
 <div class="contact-info-card">
@@ -371,6 +378,14 @@
 </div>
 </div>
 <div class="contact-info-card">
+<div class="contact-info-icon">📍</div>
+<div class="contact-info-text">
+<h4>Adresimiz</h4>
+<p>Yenişehir Mah. No:4<br/>(Taş Yapı 2)/12 Merkez</p>
+<span class="sub">Kars / Türkiye</span>
+</div>
+</div>
+<div class="contact-info-card">
 <div class="contact-info-icon">🌐</div>
 <div class="contact-info-text">
 <h4>Web Sitesi</h4>
@@ -378,37 +393,35 @@
 <span class="sub">Kars Vergi Dairesi</span>
 </div>
 </div>
-<div class="contact-info-card">
-<div class="contact-info-icon">💬</div>
-<div class="contact-info-text">
-<h4>WhatsApp</h4>
-<a href="https://wa.me/905323746945">0532 374 69 45</a>
-<span class="sub">Hızlı mesaj için WhatsApp'tan yazın</span>
-</div>
-</div>
 </div>
 <!-- Sağ: İletişim Formu -->
 <div class="contact-form-wrap">
 <h3>Ücretsiz <span>Keşif Talebi</span></h3>
-<p>Formu doldurun, uzman ekibimiz en kısa sürede sizi arasın.</p>
-<form id="contactForm" onsubmit="handleSubmit(event)">
+<p>Öncelikle bizi arayabilir veya aşağıdaki bilgileri doldurup WhatsApp ya da e-posta ile talebinizi kendiniz gönderebilirsiniz.</p>
+<div class="contact-actions" aria-label="İletişim yolları">
+<a class="form-submit" href="tel:05323746945">📞 Hemen Ara: 0532 374 69 45</a>
+<a class="contact-action" href="https://wa.me/905323746945">💬 WhatsApp</a>
+<a class="contact-action" href="mailto:info@gokyil.com.tr">✉️ E-posta</a>
+</div>
+<noscript><p>JavaScript kapalı. Talep taslağı hazırlamak için yukarıdaki iletişim bağlantılarını kullanın.</p></noscript>
+<form id="contactForm">
 <div class="form-row">
 <div class="form-group">
-<label>Ad Soyad <span>*</span></label>
-<input placeholder="Adınız Soyadınız" required="" type="text"/>
+<label for="contact-name">Ad Soyad <span>*</span></label>
+<input id="contact-name" autocomplete="name" maxlength="120" placeholder="Adınız Soyadınız" required="" type="text"/>
 </div>
 <div class="form-group">
-<label>Telefon <span>*</span></label>
-<input placeholder="05XX XXX XX XX" required="" type="tel"/>
+<label for="contact-phone">Telefon <span>*</span></label>
+<input id="contact-phone" autocomplete="tel" maxlength="40" placeholder="05XX XXX XX XX" required="" type="tel"/>
 </div>
 </div>
 <div class="form-group">
-<label>E-Posta</label>
-<input placeholder="ornek@email.com" type="email"/>
+<label for="contact-email">E-Posta (isteğe bağlı)</label>
+<input id="contact-email" autocomplete="email" maxlength="200" placeholder="ornek@email.com" type="email"/>
 </div>
 <div class="form-group">
-<label>Hizmet Türü <span>*</span></label>
-<select required="">
+<label for="contact-service">Hizmet Türü <span>*</span></label>
+<select id="contact-service" required="">
 <option disabled="" selected="" value="">Hizmet seçiniz...</option>
 <option>Yapı Güçlendirme</option>
 <option>Proje Yönetimi</option>
@@ -420,16 +433,20 @@
 </select>
 </div>
 <div class="form-group">
-<label>Mesajınız</label>
-<textarea placeholder="Projeniz hakkında kısa bilgi veriniz..."></textarea>
+<label for="contact-message">Mesajınız</label>
+<textarea id="contact-message" maxlength="1200" placeholder="Projeniz hakkında kısa bilgi veriniz..."></textarea>
 </div>
-<button class="form-submit" type="submit">
-                        📨 Ücretsiz Keşif Talep Et
+<button class="form-submit" id="prepareRequest" type="submit" disabled>
+                        Talep Taslağını Hazırla
                     </button>
-<p class="form-note">* Bilgileriniz gizli tutulur, üçüncü şahıslarla paylaşılmaz.</p>
-<div class="success-msg" id="successMsg">
-                        ✅ Talebiniz alındı! En kısa sürede sizi arayacağız.
-                    </div>
+<p class="form-note">Bu form otomatik gönderim yapmaz. Talebiniz Gök Yıl'a ancak bir iletişim yolu seçip açılan uygulamada kendiniz gönderdiğinizde ulaşır.</p>
+<div class="request-draft" id="requestDraft" hidden>
+<p role="status" id="draftStatus">Taslağınız hazır. Henüz hiçbir talep gönderilmedi.</p>
+<div class="contact-actions">
+<a class="contact-action" id="requestWhatsApp" rel="noopener noreferrer">💬 WhatsApp taslağını aç</a>
+<a class="contact-action" id="requestEmail">✉️ E-posta taslağını aç</a>
+</div>
+</div>
 </form>
 </div>
 </div>
@@ -584,22 +601,46 @@
         else btn.classList.remove('visible');
     });
 
-    function handleSubmit(e) {
-        e.preventDefault();
-        const btn = e.target.querySelector('.form-submit');
-        btn.textContent = '⏳ Gönderiliyor...';
-        btn.disabled = true;
-        setTimeout(() => {
-            document.getElementById('successMsg').style.display = 'block';
-            btn.textContent = '✅ Gönderildi!';
-            e.target.reset();
-            setTimeout(() => {
-                btn.textContent = '📨 Ücretsiz Keşif Talep Et';
-                btn.disabled = false;
-                document.getElementById('successMsg').style.display = 'none';
-            }, 4000);
-        }, 1200);
+    const contactForm = document.getElementById('contactForm');
+    const prepareRequest = document.getElementById('prepareRequest');
+    const requestDraft = document.getElementById('requestDraft');
+    const requestWhatsApp = document.getElementById('requestWhatsApp');
+    const requestEmail = document.getElementById('requestEmail');
+
+    function clearDraft() {
+        requestDraft.hidden = true;
+        requestWhatsApp.removeAttribute('href');
+        requestEmail.removeAttribute('href');
     }
+
+    contactForm.addEventListener('input', clearDraft);
+    contactForm.addEventListener('change', clearDraft);
+    contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const read = (id) => document.getElementById(id).value.trim();
+        const name = read('contact-name');
+        const phone = read('contact-phone');
+        const email = read('contact-email');
+        const service = read('contact-service');
+        const message = read('contact-message');
+        if (!name || !phone || !service) {
+            clearDraft();
+            return;
+        }
+        const body = [
+            'Gök Yıl - Ücretsiz keşif talebi',
+            'Ad Soyad: ' + name,
+            'Telefon: ' + phone,
+            'Hizmet: ' + service,
+            email ? 'E-posta: ' + email : '',
+            message ? 'Mesaj: ' + message : ''
+        ].filter(Boolean).join('\n');
+        requestWhatsApp.href = 'https://wa.me/905323746945?text=' + encodeURIComponent(body);
+        requestEmail.href = 'mailto:info@gokyil.com.tr?subject=' +
+            encodeURIComponent('Gök Yıl - Ücretsiz keşif talebi') + '&body=' + encodeURIComponent(body);
+        requestDraft.hidden = false;
+    });
+    prepareRequest.disabled = false;
 </script>
 </body>
 </html>
